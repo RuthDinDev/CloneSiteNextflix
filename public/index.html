@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streamflix - Films et séries en illimité</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        netflix: {
+                            red: '#E50914',
+                            darkRed: '#B20710',
+                            black: '#141414',
+                            gray: '#808080',
+                            darkGray: '#2F2F2F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+        .hero-bg {
+            background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.4) 100%),
+                        url('https://assets.nflxext.com/ffe/siteui/vlv3/a56dc29b-a0ec-4f6f-85fb-50df0680f80f/2f8ae902-8efe-49bb-9a91-51b6fcc8bf46/CM-en-20240617-popsignuptwoweeks-perspective_alpha_website_large.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .trending-card {
+            position: relative;
+            flex-shrink: 0;
+        }
+        .trending-number {
+            font-size: 8rem;
+            font-weight: 800;
+            color: transparent;
+            -webkit-text-stroke: 3px #595959;
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            line-height: 1;
+            z-index: 10;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .faq-item {
+            background-color: #2d2d2d;
+            margin-bottom: 8px;
+        }
+        .faq-item summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-item[open] summary .plus-icon {
+            transform: rotate(45deg);
+        }
+        .faq-content {
+            padding: 0 24px 24px;
+            border-top: 1px solid #404040;
+        }
+        .scroll-container {
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black/80 to-transparent">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="text-netflix-red text-3xl font-extrabold tracking-tight">STREAMFLIX</div>
+            <div class="flex items-center gap-4">
+                <button class="flex items-center gap-2 text-white text-sm border border-white/30 rounded px-3 py-1">
+                    <span>🌐</span>
+                    <span>Français</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+                <a href="#" class="bg-netflix-red hover:bg-netflix-darkRed text-white px-4 py-1.5 rounded text-sm font-medium transition-colors">
+                    S'identifier
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center pt-20 pb-16">
+        <div class="text-center px-4 max-w-3xl mx-auto">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+                Films et séries en illimité, et bien plus
+            </h1>
+            <p class="text-lg md:text-xl mb-2">À partir de 2,99 $US. Annulable à tout moment.</p>
+            <p class="text-base md:text-lg mb-6 text-gray-300">
+                Prêt à regarder Streamflix ? Saisissez votre adresse e-mail pour vous abonner ou réactiver votre abonnement.
+            </p>
+            <form class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto" id="heroForm">
+                <div class="flex-1">
+                    <input 
+                        type="email" 
+                        placeholder="Adresse e-mail" 
+                        class="w-full px-4 py-4 bg-black/60 border border-gray-500 rounded text-white placeholder-gray-400 focus:outline-none focus:border-white"
+                        required
+                    >
+                </div>
+                <button 
+                    type="submit" 
+                    class="bg-netflix-red hover:bg-netflix-darkRed text-white px-8 py-4 rounded text-xl font-semibold flex items-center justify-center gap-2 transition-colors"
+                >
+                    Commencer
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <div class="h-2 bg-[#232323]"></div>
+
+    <!-- Trending Section -->
+    <section class="py-12 px-4 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold mb-6">Tendances actuelles</h2>
+            <div class="scroll-container">
+                <div class="flex gap-4 pb-4">
+                    <!-- Trending Card 1 -->
+                    <div class="trending-card w-40 md:w-48">
+                        <span class="trending-number">1</span>
+                        <div class="relative rounded overflow-hidden">
+                            <img src="https://image.tmdb.org/t/p/w300/dGdmKJALbPwcuq5PdZZg1MBHqME.jpg" alt="Beauty in Black" class="w-full h-56 md:h-64 object-cover">
+                            <div class="absolute top-2 left-2 bg-netflix-red text-white text-xs font-bold px-2 py-0.5 rounded">N</div>
+                        </div>
+                    </div>
+                    <!-- Trending Card 2 -->
+                    <div class="trending-card w-40 md:w-48">
+                        <span class="trending-number">2</span>
+                        <div class="relative rounded overflow-hidden">
+                            <img src="https://image.tmdb.org/t/p/w300/qlqDTGwqC21bqhzYz0fWG6Bf2i8.jpg" alt="Man on Fire" class="w-full h-56 md:h-64 object-cover">
+                            <div class="absolute top-2 left-2 bg-netflix-red text-white text-xs font-bold px-2 py-0.5 rounded">N</div>
+                        </div>
+                    </div>
+                    <!-- Trending Card 3 -->
+                    <div class="trending-card w-40 md:w-48">
+                        <span class="trending-number">3</span>
+                        <div class="relative rounded overflow-hidden">
+                            <img src="https://image.tmdb.org/t/p/w300/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg" alt="Apex" class="w-full h-56 md:h-64 object-cover">
+                            <div class="absolute top-2 left-2 bg-netflix-red text-white text-xs font-bold px-2 py-0.5 rounded">N</div>
+                        </div>
+                    </div>
+                    <!-- Trending Card 4 -->
+                    <div class="trending-card w-40 md:w-48">
+                        <span class="trending-number">4</span>
+                        <div class="relative rounded overflow-hidden">
+                            <img src="https://image.tmdb.org/t/p/w300/qgwmNKGj7Jph2LqhLBcjOXLGPu8.jpg" alt="Fatal Seduction" class="w-full h-56 md:h-64 object-cover">
+                            <div class="absolute top-2 left-2 bg-netflix-red text-white text-xs font-bold px-2 py-0.5 rounded">N</div>
+                        </div>
+                    </div>
+                    <!-- Trending Card 5 -->
+                    <div class="trending-card w-40 md:w-48">
+                        <span class="trending-number">5</span>
+                        <div class="relative rounded overflow-hidden">
+                            <img src="https://image.tmdb.org/t/p/w300/xOMo8BRK7PfcJv9JCnx7s5TFkV3.jpg" alt="Movie 5" class="w-full h-56 md:h-64 object-cover">
+                            <div class="absolute top-2 left-2 bg-netflix-red text-white text-xs font-bold px-2 py-0.5 rounded">N</div>
+                        </div>
+                    </div>
+                    <!-- Trending Card 6 -->
+                    <div class="trending-card w-40 md:w-48">
+                        <span class="trending-number">6</span>
+                        <div class="relative rounded overflow-hidden">
+                            <img src="https://image.tmdb.org/t/p/w300/4m1Au3YkjqsxF8iwQy0fPYSxE0h.jpg" alt="Movie 6" class="w-full h-56 md:h-64 object-cover">
+                            <div class="absolute top-2 left-2 bg-netflix-red text-white text-xs font-bold px-2 py-0.5 rounded">N</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <div class="h-2 bg-[#232323]"></div>
+
+    <!-- Features Section -->
+    <section class="py-12 px-4 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-2xl font-bold mb-8">Encore plus de raisons de vous abonner</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Feature 1 -->
+                <div class="feature-card flex flex-col h-full">
+                    <h3 class="text-xl font-semibold mb-2">Regardez Streamflix sur votre TV</h3>
+                    <p class="text-gray-400 text-sm flex-1">
+                        Regardez Streamflix sur votre Smart TV, PlayStation, Xbox, Chromecast, Apple TV, lecteur Blu-ray et bien plus.
+                    </p>
+                    <div class="mt-6 flex justify-end">
+                        <svg class="w-12 h-12 text-netflix-red" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-card flex flex-col h-full">
+                    <h3 class="text-xl font-semibold mb-2">Téléchargez vos séries pour les regarder hors connexion</h3>
+                    <p class="text-gray-400 text-sm flex-1">
+                        Enregistrez vos programmes préférés et ayez toujours quelque chose à regarder.
+                    </p>
+                    <div class="mt-6 flex justify-end">
+                        <svg class="w-12 h-12 text-netflix-red" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-card flex flex-col h-full">
+                    <h3 class="text-xl font-semibold mb-2">Où que vous soyez</h3>
+                    <p class="text-gray-400 text-sm flex-1">
+                        Regardez des films et séries en accès illimité sur votre TV, smartphone, tablette et ordinateur.
+                    </p>
+                    <div class="mt-6 flex justify-end">
+                        <svg class="w-12 h-12 text-netflix-red" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Feature 4 -->
+                <div class="feature-card flex flex-col h-full">
+                    <h3 class="text-xl font-semibold mb-2">Créez des profils pour les enfants</h3>
+                    <p class="text-gray-400 text-sm flex-1">
+                        Les enfants découvrent de nouvelles aventures et retrouvent leurs personnages préférés dans un espace bien à eux, déjà inclus dans votre abonnement.
+                    </p>
+                    <div class="mt-6 flex justify-end">
+                        <svg class="w-12 h-12 text-netflix-red" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <div class="h-2 bg-[#232323]"></div>
+
+    <!-- FAQ Section -->
+    <section class="py-12 px-4 bg-black">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl font-bold mb-6">Foire aux questions</h2>
+            
+            <details class="faq-item">
+                <summary>
+                    <span class="text-lg">Streamflix, qu'est-ce que c'est ?</span>
+                    <span class="plus-icon text-3xl transition-transform">+</span>
+                </summary>
+                <div class="faq-content">
+                    <p class="text-gray-300">
+                        Streamflix est un service de streaming qui propose une vaste sélection de séries, films, documentaires et bien plus sur des milliers d'appareils connectés à Internet.
+                        <br><br>
+                        Regardez tout ce que vous voulez, quand vous voulez. Il y a toujours quelque chose de nouveau à découvrir, et de nouvelles séries et de nouveaux films sont ajoutés chaque semaine !
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span class="text-lg">Combien coûte Streamflix ?</span>
+                    <span class="plus-icon text-3xl transition-transform">+</span>
+                </summary>
+                <div class="faq-content">
+                    <p class="text-gray-300">
+                        Regardez Streamflix sur votre smartphone, tablette, Smart TV, ordinateur portable ou appareil de streaming, le tout pour un tarif mensuel fixe. Les forfaits vont de 2,99 $US à 17,99 $US par mois. Pas de frais supplémentaires, pas d'engagement.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span class="text-lg">Où puis-je regarder Streamflix ?</span>
+                    <span class="plus-icon text-3xl transition-transform">+</span>
+                </summary>
+                <div class="faq-content">
+                    <p class="text-gray-300">
+                        Regardez où vous voulez, quand vous voulez. Connectez-vous à votre compte Streamflix pour regarder instantanément vos programmes via streamflix.com depuis votre ordinateur ou tout appareil connecté à Internet disposant de l'application Streamflix, comme les Smart TV, smartphones, tablettes, lecteurs de streaming et consoles de jeu.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span class="text-lg">Comment puis-je annuler mon offre ?</span>
+                    <span class="plus-icon text-3xl transition-transform">+</span>
+                </summary>
+                <div class="faq-content">
+                    <p class="text-gray-300">
+                        Streamflix est flexible. Pas de contrat contraignant, pas d'engagement. Vous pouvez facilement annuler votre compte en ligne en deux clics. Il n'y a pas de frais d'annulation. Vous pouvez démarrer ou arrêter votre compte à tout moment.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span class="text-lg">Que puis-je regarder sur Streamflix ?</span>
+                    <span class="plus-icon text-3xl transition-transform">+</span>
+                </summary>
+                <div class="faq-content">
+                    <p class="text-gray-300">
+                        Streamflix dispose d'un catalogue étendu de longs métrages, documentaires, séries, animés, productions originales primées, et plus encore. Regardez autant que vous voulez, quand vous voulez.
+                    </p>
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span class="text-lg">Est-ce que Streamflix est adapté aux enfants ?</span>
+                    <span class="plus-icon text-3xl transition-transform">+</span>
+                </summary>
+                <div class="faq-content">
+                    <p class="text-gray-300">
+                        L'expérience Streamflix Jeunesse est incluse dans votre abonnement pour que vos enfants puissent regarder des séries et des films dans leur propre espace personnalisé.
+                        <br><br>
+                        Les profils Jeunesse sont contrôlés par un code PIN et vous permettent de définir le niveau de maturité du contenu accessible pour chaque profil, ainsi que de bloquer les titres que vous ne souhaitez pas que vos enfants voient.
+                    </p>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <div class="h-2 bg-[#232323]"></div>
+
+    <!-- Email CTA Section -->
+    <section class="py-12 px-4 bg-black">
+        <div class="max-w-2xl mx-auto text-center">
+            <p class="text-lg mb-4">
+                Prêt à regarder Streamflix ? Saisissez votre adresse e-mail pour vous abonner ou réactiver votre abonnement.
+            </p>
+            <form class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
+                <input 
+                    type="email" 
+                    placeholder="Adresse e-mail" 
+                    class="flex-1 px-4 py-4 bg-black/60 border border-gray-500 rounded text-white placeholder-gray-400 focus:outline-none focus:border-white"
+                    required
+                >
+                <button 
+                    type="submit" 
+                    class="bg-netflix-red hover:bg-netflix-darkRed text-white px-8 py-4 rounded text-xl font-semibold flex items-center justify-center gap-2 transition-colors"
+                >
+                    Commencer
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Separator -->
+    <div class="h-2 bg-[#232323]"></div>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 bg-black text-gray-400">
+        <div class="max-w-6xl mx-auto">
+            <a href="#" class="text-gray-400 hover:underline mb-6 block">Des questions ? Contactez-nous.</a>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 text-sm">
+                <div class="space-y-3">
+                    <a href="#" class="block hover:underline">FAQ</a>
+                    <a href="#" class="block hover:underline">Relations Investisseurs</a>
+                    <a href="#" class="block hover:underline">Confidentialité</a>
+                    <a href="#" class="block hover:underline">Test de vitesse</a>
+                </div>
+                <div class="space-y-3">
+                    <a href="#" class="block hover:underline">Centre d'aide</a>
+                    <a href="#" class="block hover:underline">Recrutement</a>
+                    <a href="#" class="block hover:underline">Préférences de cookies</a>
+                    <a href="#" class="block hover:underline">Informations légales</a>
+                </div>
+                <div class="space-y-3">
+                    <a href="#" class="block hover:underline">Compte</a>
+                    <a href="#" class="block hover:underline">Modes de lecture</a>
+                    <a href="#" class="block hover:underline">Mentions légales</a>
+                    <a href="#" class="block hover:underline">Seulement sur Streamflix</a>
+                </div>
+                <div class="space-y-3">
+                    <a href="#" class="block hover:underline">Presse</a>
+                    <a href="#" class="block hover:underline">Conditions d'utilisation</a>
+                    <a href="#" class="block hover:underline">Nous contacter</a>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <button class="flex items-center gap-2 text-gray-400 text-sm border border-gray-600 rounded px-3 py-2">
+                    <span>🌐</span>
+                    <span>Français</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+            </div>
+
+            <p class="text-sm mb-4">Streamflix Cameroun</p>
+            <p class="text-xs text-gray-500">
+                Cette page est protégée par Google reCAPTCHA pour nous assurer que vous n'êtes pas un robot.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Form validation
+        document.getElementById('heroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            if (email) {
+                alert('Merci ! Vous serez redirigé vers la page d\'inscription.');
+            }
+        });
+    </script>
+</body>
+</html>
